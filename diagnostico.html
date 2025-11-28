@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Diagnóstico de Overdose Dopaminérgica</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f8fb;
+        margin: 0;
+        padding: 0;
+      }
+
+      header {
+        background-color: #b22100;
+        color: white;
+        padding: 20px;
+        text-align: center;
+      }
+
+      main {
+        padding: 20px;
+        max-width: 800px;
+        margin: auto;
+      }
+
+      section {
+        margin-bottom: 30px;
+      }
+
+      h2 {
+        color: #8a1b02;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      }
+
+      h1 {
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+      }
+
+      footer {
+        background-color: #ff0eef;
+        color: #8e1a01;
+        text-align: center;
+        padding: 10px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <header>
+      <h1>Diagnóstico de Overdose Dopaminérgica</h1>
+    </header>
+
+    <main>
+      <section>
+        <h2>O que é a Overdose Dopaminérgica?</h2>
+        <p>Refere-se a condição de excesso de dopamina ou atividade dopaminérgica no cerébro.</p>
+      </section>
+
+      <section>
+        <h2>Sintomas Comuns</h2>
+        <ul>
+          <li>Agitação</li>
+          <li>Ansiedade</li>
+          <li>Dificuldade para dormir</li>
+          <li>Busca incessante por prazer</li>
+          <li>Sensação persistente de insatisfação</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Existe Cura?</h2>
+        <p>Tem que ver com os cara lá...</p>
+      </section>
+    </main>
+    <br>
+    <br>
+    <footer>
+      <p>&copy; 2025 Saúde Digital e Acesso a Serviços. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+      const cabecario = document.getElementsByTagName('header');
+      let corAtual = 'vermelho';
+
+      setInterval(() => {
+        for (let i = 0; i < cabecario.length; i++) {
+          if (corAtual === 'vermelho') {
+            cabecario[i].style.backgroundColor = 'yellow';
+            cabecario[i].style.color = 'black';
+          } else {
+            cabecario[i].style.backgroundColor = '#b22100';
+            cabecario[i].style.color = 'white';
+          }
+        }
+        corAtual = corAtual === 'vermelho' ? 'amarelo' : 'vermelho';
+      }, 900);
+    </script>
+
+  </body>
+
+</html>

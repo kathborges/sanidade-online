@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+
+   <head>
+      <meta charset="UTF-8">
+      <title>Sanidade Online</title>
+      <style>
+         body {
+            font-family: Arial, sans-serif;
+         }
+
+         .container {
+            width: 80%;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+         }
+
+         .produto {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fff;
+         }
+
+         .info-produto {
+            flex: 1 1 300px;
+            padding: 10px;
+         }
+
+         .imagem-produto {
+            flex: 0 0 200px;
+            text-align: center;
+         }
+
+         .imagem-produto img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 0px;
+         }
+
+         .botao-comprar {
+            background-color: red;
+            color: #fff;
+            padding: 10px 20px;
+            box-shadow: black;
+            border-radius: 0;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            transition: background-color 0.5s ease, color 0.5s ease;
+         }
+
+         #ver-carrinho,
+         #ver-carrinho-fixo {
+            background-color: red;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            padding: 10px;
+            transition: background-color 0.3s ease;
+         }
+
+         #ver-carrinho {
+            margin-top: 10px;
+            margin-left: 95%;
+         }
+
+         #ver-carrinho-fixo {
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            z-index: 1001;
+            display: none;
+         }
+
+         #ver-carrinho-fixo:hover,
+         #ver-carrinho:hover {
+            background-color: darkred;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+         }
+
+         #ver-carrinho img,
+         #ver-carrinho-fixo img {
+            display: block;
+         }
+
+         #loja-online {
+            margin-bottom: 40px;
+         }
+
+         #checkout {
+            background-color: #ff0eef;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-left: 77%;
+         }
+
+         #carrinho-modal {
+            display: none;
+            position: fixed;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            border-radius: 10px;
+         }
+
+         #carrinho-modal h2 {
+            margin-top: 0;
+         }
+
+         #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+         }
+
+         .flash-img {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            opacity: 0.4;
+            z-index: 2000;
+         }
+      </style>
+
+   </head>
+
+   <body>
+      <div class="container">
+
+         <button id="ver-carrinho">
+            <img style="width: 29px; height: 26px;" src="carrinho.png" alt="Carrinho"
+               style="width: 30px; height: 30px;">
+         </button>
+         <button id="ver-carrinho-fixo">
+            <img style="width: 30px; height: 26px;" src="carrinho.png" alt="Carrinho"
+               style="width: 30px; height: 30px;">
+         </button>
+
+         <h1 id="loja-online">→_→ Sanidade Online !</h1>
+
+         <div class="produto">
+            <div class="info-produto">
+               <h2>Phishing</h2>
+               <p>Ala os cara te roba online kkkk</p>
+               <p>Preço: R$ 69,69</p>
+               <button class="botao-comprar"
+                  onclick="adicionarAoCarrinho('Phishing', 69.69, 'flash-phishing', 'som-phishing')">
+                  Comprar Explicação
+               </button>
+            </div>
+            <div class="imagem-produto">
+               <img src="mwau.jpg" alt="Phishing">
+            </div>
+         </div>
+
+         <div class="produto">
+            <div class="info-produto">
+               <h2>Cyberbullying</h2>
+               <p>Bullying online, isso existe mesmo ?</p>
+               <p>Preço: R$ 169,69</p>
+               <button class="botao-comprar"
+                  onclick="adicionarAoCarrinho('Cyberbullying', 169.69, 'flash-cyberbullying', 'som-cyberbullying')">
+                  Comprar Explicação
+               </button>
+            </div>
+            <div class="imagem-produto">
+               <img src="sanic.jpg" alt="Cyberbullying">
+            </div>
+         </div>
+
+         <div class="produto">
+            <div class="info-produto">
+               <h2>Vícios Online</h2>
+               <p>Tanto vício bom e o cara foi logo no vício online</p>
+               <p>Preço: R$ 269,69</p>
+               <button class="botao-comprar"
+                  onclick="adicionarAoCarrinho('Vícios Online', 269.69, 'flash-vicios', 'som-vicios')">
+                  Comprar Explicação
+               </button>
+            </div>
+            <div class="imagem-produto">
+               <img src="ashbaby.png" alt="Vícios Online">
+            </div>
+         </div>
+
+         <div class="produto">
+            <div class="info-produto">
+               <h2>Ansiedade</h2>
+               <p>Infoxificação? O que é isso, é de comer?</p>
+               <p>Preço: R$ 369,69</p>
+               <button class="botao-comprar"
+                  onclick="adicionarAoCarrinho('Ansiedade', 369.69, 'flash-ansiedade', 'som-ansiedade')">
+                  Comprar Explicação
+               </button>
+            </div>
+            <div class="imagem-produto">
+               <img src="auau.jpg" alt="Ansiedade">
+            </div>
+         </div>
+
+         <!-- Modal do Carrinho -->
+         <div id="overlay" onclick="fecharCarrinho()"></div>
+         <div id="carrinho-modal">
+            <h2>Seu Carrinho</h2>
+            <ul id="lista-carrinho"></ul>
+            <p><strong>Total:</strong> R$ <span id="total-carrinho">0.00</span></p>
+            <a href="checkout.html"><button id="checkout">Buscando Diagnóstico?<br>Clique Aqui</button></a>
+            <br> <button onclick="fecharCarrinho()">Fechar</button>
+         </div>
+
+         <audio id="som-phishing" src="som-phishing.mp3"></audio>
+         <audio id="som-cyberbullying" src="ahh.mp3"></audio>
+         <audio id="som-vicios" src="ai.mp3"></audio>
+         <audio id="som-ansiedade" src="goof.mp3"></audio>
+
+         <img id="flash-phishing" class="flash-img" src="flash-phishing.gif">
+         <img id="flash-cyberbullying" class="flash-img" src="miau.png">
+         <img id="flash-vicios" class="flash-img" src="plankton.png">
+         <img id="flash-ansiedade" class="flash-img" src="therock.png">
+
+         <script>
+            let carrinho = [];
+
+            function adicionarAoCarrinho(nome, preco, flashId, somId) {
+               const som = document.getElementById(somId);
+               const flash = document.getElementById(flashId);
+
+               flash.style.display = "block";
+
+               som.currentTime = 0;
+               som.play();
+
+               setTimeout(() => {
+                  flash.style.display = "none";
+               }, 400);
+
+               setTimeout(() => {
+                  carrinho.push({ nome, preco });
+                  alert(nome + " foi adicionado ao carrinho.");
+               }, 430);
+            }
+
+            document.getElementById("ver-carrinho").addEventListener("click", function () {
+               let lista = document.getElementById("lista-carrinho");
+               let total = 0;
+               lista.innerHTML = "";
+
+               carrinho.forEach(function (item) {
+                  let li = document.createElement("li");
+                  li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+                  lista.appendChild(li);
+                  total += item.preco;
+               });
+
+               document.getElementById("total-carrinho").textContent = total.toFixed(2);
+               document.getElementById("overlay").style.display = "block";
+               document.getElementById("carrinho-modal").style.display = "block";
+            });
+
+            function fecharCarrinho() {
+               document.getElementById("overlay").style.display = "none";
+               document.getElementById("carrinho-modal").style.display = "none";
+            }
+
+            const botoes = document.getElementsByClassName('botao-comprar');
+            let corAtual = 'vermelho';
+
+            setInterval(() => {
+               for (let i = 0; i < botoes.length; i++) {
+                  if (corAtual === 'vermelho') {
+                     botoes[i].style.backgroundColor = 'yellow';
+                     botoes[i].style.color = 'black';
+                  } else {
+                     botoes[i].style.backgroundColor = 'red';
+                     botoes[i].style.color = 'white';
+                  }
+               }
+               corAtual = corAtual === 'vermelho' ? 'amarelo' : 'vermelho';
+            }, 1000);
+            window.addEventListener("scroll", function () {
+               const botaoFixo = document.getElementById("ver-carrinho-fixo");
+               const botaoOriginal = document.getElementById("ver-carrinho");
+               const distanciaTopo = botaoOriginal.getBoundingClientRect().top;
+
+               if (distanciaTopo < 0) {
+                  botaoFixo.style.display = "block";
+               } else {
+                  botaoFixo.style.display = "none";
+               }
+            });
+
+            document.getElementById("ver-carrinho-fixo").addEventListener("click", function () {
+               document.getElementById("ver-carrinho").click();
+            });
+
+         </script>
+   </body>
+
+</html>
